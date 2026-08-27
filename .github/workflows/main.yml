@@ -1,0 +1,22 @@
+- name: Show runner information
+  shell: powershell
+  run: |
+    Write-Host "===== WINDOWS RUNNER ====="
+
+    Write-Host "Hostname:"
+    hostname
+
+    Write-Host "Username:"
+    whoami
+
+    Write-Host "Windows:"
+    (Get-CimInstance Win32_OperatingSystem).Caption
+
+    Write-Host "Public IP:"
+    (Invoke-RestMethod "https://api.ipify.org")
+
+    Write-Host "IP information:"
+    $ip = Invoke-RestMethod "https://api.ipify.org"
+    Invoke-RestMethod "https://ipinfo.io/$ip/json" |
+      Select-Object ip,city,region,country,org |
+      Format-List

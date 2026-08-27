@@ -1,0 +1,31 @@
+name: Windows Runner Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-2022
+
+    steps:
+      - name: Test Windows Runner
+        shell: powershell
+        run: |
+          Write-Host "Windows Runner is working"
+          Write-Host "Computer: $env:COMPUTERNAME"
+          Write-Host "User: $env:USERNAME"
+
+          Write-Host "Windows Version:"
+          (Get-CimInstance Win32_OperatingSystem).Caption
+
+      - name: Show Public IP
+        shell: powershell
+        run: |
+          $ip = Invoke-RestMethod "https://api.ipify.org"
+          Write-Host "Public IP: $ip"
+
+          $info = Invoke-RestMethod "https://ipinfo.io/$ip/json"
+
+          Write-Host "Country: $($info.country)"
+          Write-Host "Region: $($info.region)"
+          Write-Host "City: $($info.city)"
